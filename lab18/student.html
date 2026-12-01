@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2 id="studentName"></h2>
+    <p>Grade: <span id="studentGrade"></span></p>
+
+    <h3>Test Your Input</h3>
+
+    <textarea id="studentInput" rows="3" cols="50" placeholder="Enter something here"></textarea>
+
+    <button id="showInput">Display Input</button>
+
+    <div id="output"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+    <script>
+        document.getElementById("showInput").addEventListener("click", function () {
+            const input = document.getElementById("studentInput").value;
+            document.getElementById("output").textContent = input;
+        });
+        // Firebase configuration
+        const firebaseConfig = {
+            // Paste your Firebase configuration here
+            apiKey: "AIzaSyAVr-4Op6GPn8XG_Yxa4ZDVinUGl5xKCFM",
+            authDomain: "lab17-a271f.firebaseapp.com",
+            projectId: "lab17-a271f",
+            storageBucket: "lab17-a271f.firebasestorage.app",
+            messagingSenderId: "141250180879",
+            appId: "1:141250180879:web:c7c758e5a1bc260ef3707a"
+        };
+
+        // Connect to Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        // Connect to Authentication and Firestore
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        auth.onAuthStateChanged(async function (user) {
+
+            if (user === null) {
+                window.location.href = "signin.html";
+                return;
+            }
+
+            try {
+                const snapshot = await db.collection("students")
+                    .doc(user.uid)
+                    .get();
+
+                if (snapshot.exists) {
+                    document.getElementById("studentName")
+                        .textContent = snapshot.data().name;
+
+                    document.getElementById("studentGrade")
+                        .textContent = snapshot.data().grade;
+                } else {
+                    console.log("Student record not found.");
+                }
+
+            } catch (error) {
+                console.error(error);
+            }
+        });
+    </script>
+</body>
+
+</html>
