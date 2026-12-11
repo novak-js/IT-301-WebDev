@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeLab Service Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body hidden>
+    <!-- Header contains the title and service search. -->
+    <header>
+        <h1>HomeLab Service Manager 🖧</h1>
+        <form id="search_form">
+            <label for="search_filter">Search:</label>
+            <select id="search_filter">
+                <option value="service_name">Service Name</option>
+                <option value="host">Host</option>
+                <option value="ip">IP Address</option>
+                <option value="port">Port</option>
+                <option value="type">Service Type</option>
+                <option value="status">Status</option>
+            </select>
+
+            <input type="search" id="search" placeholder="Service name">
+
+            <button type="submit">Search</button>
+        </form>
+        <button type="button" id="logout">Logout</button>
+    </header>
+
+    <main>
+        <!-- Summary values for JS -->
+        <section class="panel" id="summary">
+            <h2>Service Summary</h2>
+            <p>
+                Total: <span id="total_services">0</span> |
+                Online: <span id="online_services">0</span> |
+                Offline: <span id="offline_services">0</span>
+            </p>
+        </section>
+
+        <!-- General application feedback-->
+        <p id="feedback" role="status"></p>
+
+        <div id="content">
+            <!-- The same form will be used to add and edit services. -->
+            <section class="panel" id="service_form_panel">
+                <h2 id="form_title">Add Service</h2>
+                <form id="service_form" novalidate>
+                    <label for="service_name">Service Name:</label>
+                    <input type="text" id="service_name" required>
+
+                    <label for="host">Host:</label>
+                    <input type="text" id="host" required>
+
+                    <label for="ip">IP Address:</label>
+                    <input type="text" id="ip" required>
+
+                    <label for="port">Port:</label>
+                    <input type="number" id="port" min="1" max="65535" required>
+
+                    <label for="type">Service Type:</label>
+                    <select id="type" required>
+                        <option value="">Select Type</option>
+                        <option>Media Server</option>
+                        <option>Game Server</option>
+                        <option>File Server</option>
+                        <option>Network Service</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label for="status">Status:</label>
+                    <select id="status" required>
+                        <option value="">Select Status</option>
+                        <option>Online</option>
+                        <option>Offline</option>
+                        <option>Maintenance</option>
+                    </select>
+
+                    <label for="notes">Notes:</label>
+                    <textarea id="notes"></textarea>
+
+                    <div id="form_buttons">
+                        <button type="submit" id="save_button">Add Service</button>
+                        <button type="button" id="cancel_button">Cancel</button>
+                    </div>
+                </form>
+
+                <p id="form_feedback" role="status"></p>
+            </section>
+
+            <!-- Services retrieved from Firebase will be added here -->
+            <section class="panel" id="services_panel">
+                <div id="services_header">
+                    <h2>Services</h2>
+                    <button type="button" id="load_services">Load Services</button>
+                </div>
+
+                <ul id="service_list"></ul>
+            </section>
+        </div>
+    </main>
+    <!-- Firebase!!! -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="firebase.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(150, 150, 150);
+    color: black;
+    font-family: 'Quantico', monospace;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 8px;
+    background-color: rgb(40, 40, 175);
+    color: rgb(150, 180, 255);
+}
+
+header h1 {
+    font-size: 1.5rem;
+}
+
+#search_form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 4px;
+    background-color: rgb(20, 40, 125);
+}
+
+#search_form input {
+    min-width: 0;
+    padding: 3px;
+}
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+.panel {
+    padding: 15px;
+    background-color: white;
+    box-shadow: 0px 10px 0px rgb(40, 40, 175);
+}
+
+#summary {
+    margin-bottom: 20px;
+}
+
+#content {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+#service_form_panel, #services_panel {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+main h2 {
+    margin-bottom: 10px;
+}
+
+/* Service form layout. */
+#service_form {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+#service_form input, #service_form select, #service_form textarea {
+    padding: 5px;
+    min-width: 0;
+}
+
+#service_form textarea {
+    resize: vertical;
+}
+
+#form_buttons {
+    grid-column: 2;
+}
+
+/* Service list layout. */
+#services_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#service_list {
+    margin-top: 10px;
+    list-style-type: none;
+}
+
+#service_list li {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: rgb(225, 230, 245);
+    box-shadow: 0px 5px 0px rgb(40, 40, 175);
+}
+
+button {
+    padding: 5px 10px;
+    font: inherit;
+    cursor: pointer;
+}
+
+#feedback, #form_feedback {
+    margin-bottom: 10px;
+}
+
+/* Stack the form and service list on smaller screens. */
+@media (max-width: 768px) {
+    header, #content {
+        flex-direction: column;
+    }
+
+    #service_form_panel, #services_panel {
+        width: 100%;
+    }
+}
+
+/* Buttons and notes for each service. */
+.service_buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.service_notes {
+    margin-top: 10px;
+    white-space: pre-wrap;
+}
+
+#form_feedback {
+    margin-top: 10px;
+}
+
+/* Login page layout. */
+#login_panel {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+#login_form {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+#login_form input {
+    padding: 5px;
+    min-width: 0;
+}
+
+#login_form button {
+    grid-column: 2;
+}
+
+#err {
+    margin-top: 10px;
+}
+
+#logout {
+    margin-left: auto;
+}
